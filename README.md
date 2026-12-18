@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://himvoya.resumeiq.workers.dev/"><img src="docs/banner.svg" alt="Himvoya: plan India the scenic way" width="100%"></a>
+  <a href="https://himvoya.resumeiq.workers.dev/"><img src="docs/readme/banner.svg" alt="Himvoya: plan India the scenic way" width="100%"></a>
 </p>
 
 <h3 align="center">Hand-written guides to 92 places in India, 30 mountain treks,<br>live weather and a trip planner that sketches the days for you.</h3>
@@ -30,7 +30,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" alt="The Himvoya home page: a pine-green hero with destination search and photos of Ladakh, Varanasi and the Kerala backwaters" width="100%">
+  <img src="docs/readme/home.jpg" alt="The Himvoya home page: a pine-green hero with destination search and photos of Ladakh, Varanasi and the Kerala backwaters" width="100%">
 </p>
 
 ## What you can do
@@ -65,16 +65,16 @@ Add places to your trip, pick dates, budget and pace, and get a day-by-day first
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/explore.jpg" alt="Explore India filtered to Trek & trails, with search, month and trip-type filters"></td>
-<td width="50%"><img src="docs/screenshots/guide.jpg" alt="The Munnar guide with a photo gallery, key facts and live weather"></td>
+<td width="50%"><img src="docs/readme/explore.jpg" alt="Explore India filtered to Trek & trails, with search, month and trip-type filters"></td>
+<td width="50%"><img src="docs/readme/guide.jpg" alt="The Munnar guide with a photo gallery, key facts and live weather"></td>
 </tr>
 <tr>
 <td align="center"><sub><b>Explore India.</b> Filter by kind of trip, text or travel month</sub></td>
 <td align="center"><sub><b>Place guide.</b> Gallery, key facts and the live forecast</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/planner.jpg" alt="The trip planner with places, pace and a draft itinerary panel"></td>
-<td width="50%"><img src="docs/screenshots/world.jpg" alt="Places beyond India, with a worldwide city search"></td>
+<td width="50%"><img src="docs/readme/planner.jpg" alt="The trip planner with places, pace and a draft itinerary panel"></td>
+<td width="50%"><img src="docs/readme/world.jpg" alt="Places beyond India, with a worldwide city search"></td>
 </tr>
 <tr>
 <td align="center"><sub><b>Trip planner.</b> Places first, then the shape of the trip</sub></td>
@@ -83,9 +83,9 @@ Add places to your trip, pick dates, budget and pace, and get a day-by-day first
 </table>
 
 <p align="center">
-  <img src="docs/screenshots/mobile-home.jpg" alt="Himvoya home on a phone" width="30%">&nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-explore.jpg" alt="Explore India filtered to July on a phone" width="30%">&nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-guide.jpg" alt="The Munnar guide on a phone" width="30%">
+  <img src="docs/readme/mobile-home.jpg" alt="Himvoya home on a phone" width="30%">&nbsp;&nbsp;
+  <img src="docs/readme/mobile-explore.jpg" alt="Explore India filtered to July on a phone" width="30%">&nbsp;&nbsp;
+  <img src="docs/readme/mobile-guide.jpg" alt="The Munnar guide on a phone" width="30%">
 </p>
 <p align="center"><sub>Built for phones too: a real menu, thumb-sized filters and full guides.</sub></p>
 
