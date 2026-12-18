@@ -1,145 +1,124 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Himvoya: India is waiting for you" width="100%">
+  <a href="https://himvoya.resumeiq.workers.dev/"><img src="docs/banner.svg" alt="Himvoya: plan India the scenic way" width="100%"></a>
+</p>
+
+<h3 align="center">Hand-written guides to 92 places in India, 30 mountain treks,<br>live weather and a trip planner that sketches the days for you.</h3>
+
+<p align="center">
+  <a href="https://himvoya.resumeiq.workers.dev/"><img alt="Open the live site" src="https://img.shields.io/badge/open_the_live_site-%E2%86%97-f2c230?style=for-the-badge&labelColor=133f37"></a>
 </p>
 
 <p align="center">
-  <a href="https://himvoya.resumeiq.workers.dev/"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-himvoya-133f37?style=for-the-badge&logo=cloudflare&logoColor=f2c230"></a>
-  <img alt="React 19" src="https://img.shields.io/badge/react-19-14304a?style=for-the-badge&logo=react&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/typescript-6-1a8e96?style=for-the-badge&logo=typescript&logoColor=white">
-  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/tailwind-4-f2a53a?style=for-the-badge&logo=tailwindcss&logoColor=white">
-  <img alt="Node.js 24.15+" src="https://img.shields.io/badge/node-%E2%89%A524.15-2e7d57?style=for-the-badge&logo=nodedotjs&logoColor=white">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare_Workers-133f37?style=flat-square&logo=cloudflareworkers&logoColor=f2c230">
+  <img alt="Cloudflare D1" src="https://img.shields.io/badge/D1-133f37?style=flat-square&logo=cloudflare&logoColor=f2c230">
+  <img alt="React 19" src="https://img.shields.io/badge/React_19-133f37?style=flat-square&logo=react&logoColor=f2c230">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-133f37?style=flat-square&logo=typescript&logoColor=f2c230">
+  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_4-133f37?style=flat-square&logo=tailwindcss&logoColor=f2c230">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-133f37?style=flat-square&logo=vite&logoColor=f2c230">
 </p>
 
 <p align="center">
-  <b><a href="https://himvoya.resumeiq.workers.dev/">Open the live site</a></b> ·
-  <a href="#-features">Features</a> ·
-  <a href="#%EF%B8%8F-treks">Treks</a> ·
-  <a href="#-screenshots">Screenshots</a> ·
-  <a href="#-design">Design</a> ·
+  <a href="#what-you-can-do">Features</a> ·
+  <a href="#a-look-around">Screenshots</a> ·
+  <a href="#thirty-treks">Treks</a> ·
+  <a href="#design">Design</a> ·
   <a href="#-quick-start">Quick start</a> ·
   <a href="#%EF%B8%8F-deploy-to-cloudflare">Deploy</a> ·
   <a href="#-api">API</a>
 </p>
 
----
-
-**Himvoya** is an India-first travel planner. Browse hand-written guides to 106 destinations, 92 of them in India, from Himalayan treks and heritage railways to Kerala backwaters and tiger reserves, or search any city or town in the world. Each guide comes with photos, a map, a five-day forecast and ideas for what to see, eat and where to stay. Pick a few places and the trip planner sketches the days in between.
-
-It is a React + TypeScript frontend and an API on Cloudflare Workers, storing accounts and trips in Cloudflare D1. One Worker serves both the site and `/api`.
+<br>
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" alt="The Himvoya home page: a pine-green hero with destination search and photos" width="860">
+  <img src="docs/screenshots/home.jpg" alt="The Himvoya home page: a pine-green hero with destination search and photos of Ladakh, Varanasi and the Kerala backwaters" width="100%">
 </p>
 
-## ✨ Features
+## What you can do
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### 🧭 India, at your pace
-- **92 curated Indian destinations** across six moods: drive & rail, trek & trails, coast, culture, nature and slow living
-- **30 mountain treks**, from Triund, Kedarkantha and Hampta Pass to Goecha La, Markha Valley and Kashmir Great Lakes
-- Hill towns, heritage cities, beaches and tiger reserves, each colour-coded by mood
-- Search **any Indian city or town** beyond the curated set
-- Filter by mood, or search by place or feeling
+**🧭 Find the right place**
+
+Browse 92 Indian guides by kind of trip (trek, drive & rail, coast, culture, nature, slow living) and by the month you're travelling. Or search any city or town in the world.
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### 🌍 The wider world
-- **14 international guides** in a separate Foreign Places section
-- Worldwide city and town search (Open-Meteo / GeoNames)
-- Photos from Wikimedia Commons, with attribution links
+**📍 Read an honest guide**
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 📍 Guides worth reading
-- **About 8 verified photos per guide** (over 800 in all), each credited to its photographer, plus map embeds and a **live five-day forecast**
-- Sights, local transport, stay areas, food and nearby escapes
-- Best time to visit, language, currency and planning notes
+About 8 credited photos per guide, a map, a live five-day forecast, what to see and eat, where to stay, nearby escapes, and when to go.
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### 🗓️ A planner that leaves room
-- Dates, budget style, travellers, transport and stay type
-- A **day-by-day first draft** of your itinerary
-- Drafts save without an account; sign in to keep them
+**🗓️ Sketch the days**
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🔐 Accounts done properly
-- Email verification and password reset via [Resend](https://resend.com/)
-- Cloudflare Turnstile on sign-up and recovery forms
-- PBKDF2-hashed passwords and HttpOnly session cookies
-
-</td>
-<td width="50%" valign="top">
-
-### 🛠️ Built to run
-- One Cloudflare Worker for the site and `/api`, with D1 storage
-- Health check and privacy-friendly analytics
-- Mobile layouts, loading/empty/error states and a 404 page
+Add places to your trip, pick dates, budget and pace, and get a day-by-day first draft. It saves without an account; sign in to keep it across devices.
 
 </td>
 </tr>
 </table>
 
-## 🏔️ Treks
+## A look around
 
-Thirty mountain treks, from weekend walks to high-altitude crossings, each with the route, best season, permits and safety notes.
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/explore.jpg" alt="Explore India filtered to Trek & trails, with search, month and trip-type filters"></td>
+<td width="50%"><img src="docs/screenshots/guide.jpg" alt="The Munnar guide with a photo gallery, key facts and live weather"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Explore India.</b> Filter by kind of trip, text or travel month</sub></td>
+<td align="center"><sub><b>Place guide.</b> Gallery, key facts and the live forecast</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/planner.jpg" alt="The trip planner with places, pace and a draft itinerary panel"></td>
+<td width="50%"><img src="docs/screenshots/world.jpg" alt="Places beyond India, with a worldwide city search"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Trip planner.</b> Places first, then the shape of the trip</sub></td>
+<td align="center"><sub><b>Around the world.</b> 14 guides and a search for any town</sub></td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile-home.jpg" alt="Himvoya home on a phone" width="30%">&nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-explore.jpg" alt="Explore India filtered to July on a phone" width="30%">&nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-guide.jpg" alt="The Munnar guide on a phone" width="30%">
+</p>
+<p align="center"><sub>Built for phones too: a real menu, thumb-sized filters and full guides.</sub></p>
+
+## Thirty treks
+
+From weekend walks to high-altitude crossings, each with the route, best season, permits and safety notes.
 
 | Easy to moderate | Moderate | Challenging |
 | --- | --- | --- |
 | Rishikesh · Shillong & Meghalaya · Triund · Nag Tibba · Prashar Lake · Kheerganga · Chopta & Tungnath · Dzukou Valley · Kalsubai · Chembra Peak | Manali · Kedarkantha · Brahmatal · Dayara Bugyal · Kuari Pass · Hampta Pass · Har Ki Dun · Valley of Flowers · Sandakphu · Kudremukh · Harishchandragad | Kashmir Great Lakes · Tarsar Marsar · Roopkund · Goecha La · Markha Valley · Bhrigu Lake · Kedarnath · Leh & Ladakh · Spiti Valley |
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/treks.jpg" alt="Explore India filtered to Trek & trails"><p align="center"><sub><b>Filter by kind of trip</b>: 30 treks</sub></p></td>
-<td width="50%"><img src="docs/screenshots/india.jpg" alt="Explore India with search, month and trip-type filters"><p align="center"><sub><b>Filter by month</b>: see what's in season</sub></p></td>
-</tr>
-</table>
+## Design
 
-## 📸 Screenshots
+A "Himalayan trail" look, defined in [`src/theme.css`](src/theme.css) on top of the base layout in `src/index.css`.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/guide.jpg" alt="The Munnar destination guide with gallery, facts and weather"><p align="center"><sub><b>Place guide</b>: gallery, key facts and live weather</sub></p></td>
-<td width="50%"><img src="docs/screenshots/planner.jpg" alt="The trip planner with places, pace and a draft itinerary"><p align="center"><sub><b>Trip planner</b>: places first, then the shape of the trip</sub></p></td>
-</tr>
-<tr>
-<td width="50%" align="center" colspan="2">
-<img src="docs/screenshots/mobile-home.jpg" alt="Himvoya home on a phone" width="30%">&nbsp;
-<img src="docs/screenshots/mobile-guide.jpg" alt="Explore India on a phone" width="30%">
-<p align="center"><sub><b>On your phone</b></sub></p>
-</td>
-</tr>
-</table>
+| | Colour | Used for |
+| --- | --- | --- |
+| <img src="https://img.shields.io/badge/-%20%20%20%20%20%20-133f37?style=flat-square" alt=""> | Deodar pine `#133f37` | Structure: header states, hero, itinerary panel |
+| <img src="https://img.shields.io/badge/-%20%20%20%20%20%20-f2c230?style=flat-square" alt=""> | Prayer-flag yellow `#f2c230` | Actions only: search, add to trip, plan |
+| <img src="https://img.shields.io/badge/-%20%20%20%20%20%20-1f6e86?style=flat-square" alt=""> | Glacier blue `#1f6e86` | Links, icons and focus rings |
+| <img src="https://img.shields.io/badge/-%20%20%20%20%20%20-e4eeed?style=flat-square" alt=""> | Ice `#e4eeed` | Panels and quiet surfaces |
+| <img src="https://img.shields.io/badge/-%20%20%20%20%20%20-f6f8f7?style=flat-square" alt=""> | Snow `#f6f8f7` | Page background |
 
-## 🎨 Design
+- **One typeface**, [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), with its narrow width for headlines. Body text is 15–17px, in sentence case.
+- **Contour lines** from trekking maps behind the hero; real destination photos instead of stock illustration.
+- **Small, useful touches:** a trip counter in the header, shareable filtered links (`#/places?mood=Coast`, `?month=7`), and a planner that asks for places first.
 
-A "Himalayan trail" look, defined in [`src/theme.css`](src/theme.css) on top of the base layout in `src/index.css`:
+## 🔐 Accounts and hosting
 
-<p>
-  <img alt="Pine" src="https://img.shields.io/badge/pine-%23133f37-133f37?style=flat-square">
-  <img alt="Prayer-flag yellow" src="https://img.shields.io/badge/prayer_flag-%23f2c230-f2c230?style=flat-square">
-  <img alt="Glacier" src="https://img.shields.io/badge/glacier-%231f6e86-1f6e86?style=flat-square">
-  <img alt="Ice" src="https://img.shields.io/badge/ice-%23e4eeed-e4eeed?style=flat-square&labelColor=50605c">
-  <img alt="Snow" src="https://img.shields.io/badge/snow-%23f6f8f7-f6f8f7?style=flat-square&labelColor=50605c">
-</p>
-
-- Deodar pine for structure, glacier blue for links and icons, and prayer-flag yellow kept for actions: search, add to trip, plan.
-- One typeface, [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), with its narrow width used for display type. Body text is at least 15–16px.
-- A contour-line hero with real destination photos, mood tiles that open Explore pre-filtered, a "good to go this month" row and a three-step guide to planning.
-- Explore filters by kind of trip, by text and by travel month (parsed from each guide's best-time note).
-- A header trip counter, a working mobile menu, and a planner that asks for places first.
+- One Cloudflare Worker serves the site and `/api`, with accounts and trips in D1
+- PBKDF2-hashed passwords, HttpOnly session cookies, rate-limited sign-in
+- Optional email verification and reset via [Resend](https://resend.com/), and Cloudflare Turnstile on forms
+- Health check and privacy-friendly analytics (no user IDs or IP addresses)
 
 ## 🚀 Quick start
 
@@ -221,7 +200,6 @@ src/data/place-photos.ts        Verified, credited photos for every guide
 src/theme.css                   Himalayan trail theme layered over index.css
 src/lib/seasons.ts              Turns best-time notes into months for the month filter
 src/components/                 Home page, guides, auth, onboarding, header, legal pages
-scripts/screenshots.mjs         Regenerates the README screenshots
 scripts/check-photos.mjs        Checks every guide photo loads
 ```
 
