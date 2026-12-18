@@ -152,23 +152,23 @@ export default function DestinationGuide({ destination, isPicked, onClose, onTog
           </div>
 
           <div className="guide-content">
-            <div className="guide-kicker"><span>{destination.category}</span><span className="guide-kicker-rule" />{destination.region}</div>
+            <div className="guide-kicker" data-category={destination.category}><span>{destination.category}</span>{destination.region}</div>
             <h2 id="guide-title">{destination.city}<em>{destination.country !== 'Your own discovery' ? destination.country : ''}</em></h2>
             <p className="guide-location"><MapPin size={15} />{destination.location || `${destination.city} · ${destination.country}`}</p>
             <p className="guide-overview">{destination.overview || destination.note}</p>
 
             <div className="guide-facts">
-              <div><span>SUGGESTED STAY</span><strong>{destination.from.replace(' feels right', '')}</strong></div>
-              <div><span>BEST TIME</span><strong>{destination.bestTime || 'Anytime, at your pace'}</strong></div>
-              <div><span>LANGUAGE</span><strong>{destination.language || 'Ask a local'}</strong></div>
-              <div><span>CURRENCY</span><strong>{destination.currency || 'Check before you go'}</strong></div>
-              {destination.timezone && <div><span>TIME ZONE</span><strong>{destination.timezone}</strong></div>}
-              {destination.population != null && <div><span>POPULATION</span><strong>{destination.population.toLocaleString()}</strong></div>}
-              {destination.elevation != null && <div><span>ELEVATION</span><strong>{Math.round(destination.elevation)} m above sea level</strong></div>}
+              <div><span>Suggested stay</span><strong>{destination.from.replace(' feels right', '')}</strong></div>
+              <div><span>Best time</span><strong>{destination.bestTime || 'Anytime, at your pace'}</strong></div>
+              <div><span>Language</span><strong>{destination.language || 'Ask a local'}</strong></div>
+              <div><span>Currency</span><strong>{destination.currency || 'Check before you go'}</strong></div>
+              {destination.timezone && <div><span>Time zone</span><strong>{destination.timezone}</strong></div>}
+              {destination.population != null && <div><span>Population</span><strong>{destination.population.toLocaleString()}</strong></div>}
+              {destination.elevation != null && <div><span>Elevation</span><strong>{Math.round(destination.elevation)} m above sea level</strong></div>}
             </div>
 
             {coordinates && <section className="guide-weather" aria-label={`Weather forecast for ${destination.city}`} aria-live="polite">
-              <div className="weather-heading"><div><span><Sun size={14} /> LOCAL WEATHER</span><small>{weather?.timezone || destination.timezone || 'Local forecast'}</small></div><small>5-day outlook</small></div>
+              <div className="weather-heading"><div><span><Sun size={14} /> Weather now</span><small>{weather?.timezone || destination.timezone || 'Local forecast'}</small></div><small>5-day outlook</small></div>
               {weatherState === 'loading' && <p className="weather-status">Loading local forecast…</p>}
               {weatherState === 'unavailable' && <p className="weather-status">Forecast unavailable right now. Check a local forecast closer to your trip.</p>}
               {weatherState === 'ready' && weather && <>
@@ -195,26 +195,26 @@ export default function DestinationGuide({ destination, isPicked, onClose, onTog
               </>}
             </section>}
 
-            <div className="guide-section-heading"><span className="guide-index">01</span><div><span>MAKE A LITTLE TIME FOR</span><h3>Worth seeing</h3></div></div>
+            <div className="guide-section-heading"><h3>Worth seeing</h3></div>
             <div className="guide-highlights">
               {(destination.highlights?.length ? destination.highlights : destination.moments.map((moment, index) => ({ name: moment, area: destination.city, kind: 'Local moment', description: moment, time: index === 0 ? 'A morning' : 'Take your time' }))).map((highlight, index) => (
                 <article key={`${highlight.name}-${index}`} className="guide-highlight">
                   <span className="highlight-number">{String(index + 1).padStart(2, '0')}</span>
-                  <div><span className="highlight-area">{highlight.kind} · {highlight.area}</span><h4>{highlight.name}</h4><p>{highlight.description}</p><span className="highlight-time"><Clock3 size={12} />{highlight.time}</span></div>
+                  <div><span className="highlight-area">{highlight.kind}, {highlight.area}</span><h4>{highlight.name}</h4><p>{highlight.description}</p><span className="highlight-time"><Clock3 size={12} />{highlight.time}</span></div>
                 </article>
               ))}
             </div>
 
-            <div className="guide-section-heading guide-details-heading"><span className="guide-index">02</span><div><span>THE LITTLE THINGS</span><h3>Useful to know</h3></div></div>
+            <div className="guide-section-heading guide-details-heading"><h3>Useful to know</h3></div>
             <div className="guide-practical-grid">
-              <article className="guide-practical-card guide-transport-card"><span className="practical-label">GETTING AROUND</span><p>{destination.gettingAround || 'Check local transit options and current schedules before you head out.'}</p></article>
-              <article className="guide-practical-card"><span className="practical-label">WHERE TO BASE YOURSELF</span><p>{destination.whereToStay || 'Choose a base near the places you most want to explore.'}</p></article>
-              <article className="guide-practical-card"><span className="practical-label">TASTE OF THE PLACE</span><div className="guide-tag-list">{(destination.localFlavours?.length ? destination.localFlavours : ['Ask for a local specialty']).map((food) => <span key={food}>{food}</span>)}</div></article>
-              {destination.nearbyEscapes?.length ? <article className="guide-practical-card"><span className="practical-label">NEARBY IDEAS</span><div className="guide-tag-list">{destination.nearbyEscapes.map((escape) => <span key={escape}>{escape}</span>)}</div></article> : null}
+              <article className="guide-practical-card guide-transport-card"><span className="practical-label">Getting around</span><p>{destination.gettingAround || 'Check local transit options and current schedules before you head out.'}</p></article>
+              <article className="guide-practical-card"><span className="practical-label">Where to stay</span><p>{destination.whereToStay || 'Choose a base near the places you most want to explore.'}</p></article>
+              <article className="guide-practical-card"><span className="practical-label">Local food</span><div className="guide-tag-list">{(destination.localFlavours?.length ? destination.localFlavours : ['Ask for a local specialty']).map((food) => <span key={food}>{food}</span>)}</div></article>
+              {destination.nearbyEscapes?.length ? <article className="guide-practical-card"><span className="practical-label">Nearby</span><div className="guide-tag-list">{destination.nearbyEscapes.map((escape) => <span key={escape}>{escape}</span>)}</div></article> : null}
             </div>
-            {destination.planningNotes?.length ? <div className="guide-planning-notes"><span className="practical-label">BEFORE YOU GO</span><ul>{destination.planningNotes.map((note) => <li key={note}>{note}</li>)}</ul></div> : null}
+            {destination.planningNotes?.length ? <div className="guide-planning-notes"><span className="practical-label">Before you go</span><ul>{destination.planningNotes.map((note) => <li key={note}>{note}</li>)}</ul></div> : null}
 
-            <aside className="guide-tip"><span>A SMALL LOCAL NOTE</span><p>{destination.localTip || 'Leave a little room in your day for a recommendation you didn’t plan.'}</p></aside>
+            <aside className="guide-tip"><span>Local advice</span><p>{destination.localTip || 'Leave a little room in your day for a recommendation you didn’t plan.'}</p></aside>
             <div className="guide-actions">
               {destination.officialGuide && <a className="guide-official-link" href={destination.officialGuide} target="_blank" rel="noreferrer">Official visitor guide <ArrowUpRight size={14} /></a>}
               <button type="button" className={`guide-add-button ${isPicked ? 'selected' : ''}`} onClick={onToggle}>{isPicked ? 'Remove from your trip' : 'Add to your trip'}<span>{isPicked ? '−' : '+'}</span></button>

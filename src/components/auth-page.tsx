@@ -41,15 +41,15 @@ export default function AuthPage({ mode, email: accountEmail, error, busy, notic
         <div className="auth-image" role="img" aria-label="A quiet road winds through the mountains of India">
           <div className="auth-image-shade" />
           <a className="auth-image-brand" href="#/"><Compass size={18} /> Himvoya /</a>
-          <div className="auth-image-copy"><span>MADE FOR THE WAY THERE</span><h1>India opens<br />up when you<br /><em>take your time.</em></h1><p>Save your route. Keep the little details close.</p></div>
-          <span className="auth-image-caption">HIMALAYAN FOOTHILLS · INDIA</span>
+          <div className="auth-image-copy"><span>Made for the way there</span><h1>India opens<br />up when you<br /><em>take your time.</em></h1><p>Save your route. Keep the little details close.</p></div>
+          <span className="auth-image-caption">Himalayan foothills, India</span>
         </div>
 
         <div className="auth-content">
           {mode === 'account' ? (
             <>
               <div className="auth-icon"><ShieldCheck size={21} /></div>
-              <span className="auth-kicker">YOUR HIMVOYA ACCOUNT</span>
+              <span className="auth-kicker">Your Himvoya account</span>
               <h2>Welcome back.</h2>
               <p className="auth-intro">Your saved trips are ready whenever you are.</p>
               <div className="account-summary"><span>Signed in as</span><strong>{accountEmail}</strong><small>Your trip planner is synced to your account.</small></div>

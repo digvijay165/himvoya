@@ -29,3 +29,7 @@ data/backups/
 *.sln
 *.sw?
 
+
+# Cloudflare
+.wrangler/
+.dev.vars

@@ -37,7 +37,7 @@ export default function PrivacyPage() {
   return (
     <section className="privacy-page">
       <header className="privacy-hero">
-        <span className="eyebrow"><span className="eyebrow-mark" />HIMVOYA / PRIVACY & DATABASE</span>
+        <span className="eyebrow"><span className="eyebrow-mark" />Privacy and data</span>
         <h1>Your plans are personal.<br /><em>Here’s where they go.</em></h1>
         <p>This plain-language guide describes what the current Himvoya travel planner stores, where it goes, and the controls available to you.</p>
         <div className="privacy-hero-note"><ShieldCheck size={17} /><span>We describe the app as it works today. We do not claim that the database is encrypted at rest or that backups are automatically erased.</span></div>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
 
       <div className="privacy-content">
         <section className="privacy-section">
-          <div className="privacy-section-title"><span>01 / THE DETAILS</span><h2>What Himvoya saves</h2><p>These are the details needed to remember your route and keep your account signed in.</p></div>
+          <div className="privacy-section-title"><span>What we store</span><h2>What Himvoya saves</h2><p>These are the details needed to remember your route and keep your account signed in.</p></div>
           <div className="privacy-data-grid">
             {dataItems.map((item) => (
               <article className="privacy-data-card" key={item.number}>
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="privacy-section privacy-split-section">
-          <div className="privacy-section-title"><span>02 / STORAGE</span><h2>Where it lives</h2></div>
+          <div className="privacy-section-title"><span>Where it lives</span><h2>Where it lives</h2></div>
           <div className="privacy-prose">
             <p>When the backend is available, Himvoya saves trip details and account records in a SQLite database on the server that runs this app. The server creates a snapshot at startup and every 24 hours while it is running, keeping up to 14 copies in a local backups folder. These copies are on the same server, not off-site; deleted records can remain in them until the operator removes those snapshots.</p>
             <p>A trip draft is also kept in this browser’s local storage. Signing in can associate an anonymous draft with your account when the account does not already have a saved trip. Signing out ends the current login session; it does not clear trip data.</p>
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="privacy-section privacy-services-section">
-          <div className="privacy-section-title"><span>03 / OUTSIDE SERVICES</span><h2>Place search, weather & photos</h2><p>Some travel information comes from services outside Himvoya.</p></div>
+          <div className="privacy-section-title"><span>Outside services</span><h2>Place search, weather & photos</h2><p>Some travel information comes from services outside Himvoya.</p></div>
           <div className="privacy-service-list">
             <article><CloudSun size={19} /><div><h3>Location and weather</h3><p>Place names you search and destination coordinates used for forecasts are sent to Open-Meteo. Its geocoding data is based on GeoNames.</p></div></article>
             <article><MapPin size={19} /><div><h3>Destination photos</h3><p>When you search for a place, its name is sent to Wikimedia Commons for photo previews. Destination and gallery images may load directly from Wikimedia Commons or Unsplash in your browser.</p></div></article>
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
 
         <section className="privacy-controls">
           <div className="privacy-controls-icon"><Trash2 size={20} /></div>
-          <div><span>04 / YOUR CONTROLS</span><h2>Clear a saved trip</h2><p>Choose <strong>Clear trip</strong> in the planner to remove the current itinerary and selected places from the browser and, when connected, the Himvoya database. Custom place cards remain in this browser until its site data is cleared in browser settings.</p></div>
+          <div><span>Your controls</span><h2>Clear a saved trip</h2><p>Choose <strong>Clear trip</strong> in the planner to remove the current itinerary and selected places from the browser and, when connected, the Himvoya database. Custom place cards remain in this browser until its site data is cleared in browser settings.</p></div>
           <div className="privacy-control-links"><a href="#/planner">Open the planner <ArrowRight size={15} /></a><a href="#/account">Account and sign-in <ArrowRight size={15} /></a></div>
         </section>
 

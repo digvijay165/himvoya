@@ -12,10 +12,10 @@ const terms = [
 export default function TermsPage() {
   return (
     <section className="terms-page">
-      <header className="terms-hero"><a href="#/" className="terms-brand"><Compass size={18} /> Himvoya /</a><span className="eyebrow"><span className="eyebrow-mark" />TERMS OF USE</span><h1>Good journeys begin<br /><em>with clear expectations.</em></h1><p>These terms explain the basics of using Himvoya, a travel-planning app.</p></header>
+      <header className="terms-hero"><a href="#/" className="terms-brand"><Compass size={18} /> Himvoya /</a><span className="eyebrow"><span className="eyebrow-mark" />Terms of use</span><h1>Good journeys begin<br /><em>with clear expectations.</em></h1><p>These terms explain the basics of using Himvoya, a travel-planning app.</p></header>
       <div className="terms-content"><div className="terms-intro-note"><ShieldCheck size={18} /><p>Himvoya creates itinerary drafts and discovery guides. You stay in control of your plans, bookings, and travel decisions.</p></div>
         {terms.map(([title, text], index) => <section className="terms-section" key={title}><span>{String(index + 1).padStart(2, '0')}</span><div><h2>{title}</h2><p>{text}</p></div></section>)}
-        <section className="terms-contact"><div><span>TRAVEL LIGHT, PLAN THOUGHTFULLY</span><h2>Ready to make a plan?</h2></div><a href="#/planner">Open the planner <ArrowUpRight size={15} /></a></section>
+        <section className="terms-contact"><div><span>Travel light, plan thoughtfully</span><h2>Ready to make a plan?</h2></div><a href="#/planner">Open the planner <ArrowUpRight size={15} /></a></section>
         <p className="terms-policy-link">For information about saved account and trip details, see the <a href="#/privacy">Privacy & database page</a>.</p>
       </div>
     </section>

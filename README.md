@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://himvoya-travel-planner.onrender.com/"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-himvoya-e2682b?style=for-the-badge&logo=render&logoColor=white"></a>
+  <a href="https://himvoya.resumeiq.workers.dev/"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-himvoya-133f37?style=for-the-badge&logo=cloudflare&logoColor=f2c230"></a>
   <img alt="React 19" src="https://img.shields.io/badge/react-19-14304a?style=for-the-badge&logo=react&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/typescript-6-1a8e96?style=for-the-badge&logo=typescript&logoColor=white">
   <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/tailwind-4-f2a53a?style=for-the-badge&logo=tailwindcss&logoColor=white">
@@ -11,13 +11,13 @@
 </p>
 
 <p align="center">
-  <b><a href="https://himvoya-travel-planner.onrender.com/">Open the live site</a></b> ·
+  <b><a href="https://himvoya.resumeiq.workers.dev/">Open the live site</a></b> ·
   <a href="#-features">Features</a> ·
   <a href="#%EF%B8%8F-treks">Treks</a> ·
   <a href="#-screenshots">Screenshots</a> ·
   <a href="#-design">Design</a> ·
   <a href="#-quick-start">Quick start</a> ·
-  <a href="#%EF%B8%8F-deploy-to-render">Deploy</a> ·
+  <a href="#%EF%B8%8F-deploy-to-cloudflare">Deploy</a> ·
   <a href="#-api">API</a>
 </p>
 
@@ -25,10 +25,10 @@
 
 **Himvoya** is an India-first travel planner. Browse hand-written guides to 106 destinations, 92 of them in India, from Himalayan treks and heritage railways to Kerala backwaters and tiger reserves, or search any city or town in the world. Each guide comes with photos, a map, a five-day forecast and ideas for what to see, eat and where to stay. Pick a few places and the trip planner sketches the days in between.
 
-It is a React + TypeScript frontend and a small Express API in one Node process, storing accounts and trips in Node's built-in SQLite.
+It is a React + TypeScript frontend and an API on Cloudflare Workers, storing accounts and trips in Cloudflare D1. One Worker serves both the site and `/api`.
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" alt="The Himvoya home page with its interactive particle hero" width="860">
+  <img src="docs/screenshots/home.jpg" alt="The Himvoya home page: a pine-green hero with destination search and photos" width="860">
 </p>
 
 ## ✨ Features
@@ -78,14 +78,14 @@ It is a React + TypeScript frontend and a small Express API in one Node process,
 ### 🔐 Accounts done properly
 - Email verification and password reset via [Resend](https://resend.com/)
 - Cloudflare Turnstile on sign-up and recovery forms
-- scrypt-hashed passwords and HttpOnly session cookies
+- PBKDF2-hashed passwords and HttpOnly session cookies
 
 </td>
 <td width="50%" valign="top">
 
 ### 🛠️ Built to run
-- One Node server for the site and `/api`
-- Daily SQLite snapshots, health check, privacy-friendly analytics
+- One Cloudflare Worker for the site and `/api`, with D1 storage
+- Health check and privacy-friendly analytics
 - Mobile layouts, loading/empty/error states and a 404 page
 
 </td>
@@ -102,8 +102,8 @@ Thirty mountain treks, from weekend walks to high-altitude crossings, each with 
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/treks.jpg" alt="Explore India filtered to Trek & trails"><p align="center"><sub><b>Filter by mood</b>: 30 treks, colour-coded green</sub></p></td>
-<td width="50%"><img src="docs/screenshots/trek.jpg" alt="The Kashmir Great Lakes trek guide"><p align="center"><sub><b>Trek guide</b>: Kashmir Great Lakes, with live weather</sub></p></td>
+<td width="50%"><img src="docs/screenshots/treks.jpg" alt="Explore India filtered to Trek & trails"><p align="center"><sub><b>Filter by kind of trip</b>: 30 treks</sub></p></td>
+<td width="50%"><img src="docs/screenshots/india.jpg" alt="Explore India with search, month and trip-type filters"><p align="center"><sub><b>Filter by month</b>: see what's in season</sub></p></td>
 </tr>
 </table>
 
@@ -111,18 +111,13 @@ Thirty mountain treks, from weekend walks to high-altitude crossings, each with 
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/india.jpg" alt="Explore India: search and mood filters over the destination grid"><p align="center"><sub><b>Explore India</b>: search and filter by mood</sub></p></td>
 <td width="50%"><img src="docs/screenshots/guide.jpg" alt="The Munnar destination guide with gallery, facts and weather"><p align="center"><sub><b>Place guide</b>: gallery, key facts and live weather</sub></p></td>
+<td width="50%"><img src="docs/screenshots/planner.jpg" alt="The trip planner with places, pace and a draft itinerary"><p align="center"><sub><b>Trip planner</b>: places first, then the shape of the trip</sub></p></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/planner.jpg" alt="The trip planner with pace, dates, budget and travel notes"><p align="center"><sub><b>Trip planner</b>: your trip, your tempo</sub></p></td>
-<td width="50%"><img src="docs/screenshots/world.jpg" alt="Foreign places: worldwide search and international guides"><p align="center"><sub><b>Foreign places</b>: search the wider world</sub></p></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/sign-in.jpg" alt="The sign-in page"><p align="center"><sub><b>Sign in</b>: keep your trips across devices</sub></p></td>
-<td width="50%" align="center">
-<img src="docs/screenshots/mobile-home.jpg" alt="Himvoya home on a phone" width="45%">&nbsp;
-<img src="docs/screenshots/mobile-guide.jpg" alt="The Goa guide on a phone" width="45%">
+<td width="50%" align="center" colspan="2">
+<img src="docs/screenshots/mobile-home.jpg" alt="Himvoya home on a phone" width="30%">&nbsp;
+<img src="docs/screenshots/mobile-guide.jpg" alt="Explore India on a phone" width="30%">
 <p align="center"><sub><b>On your phone</b></sub></p>
 </td>
 </tr>
@@ -130,73 +125,58 @@ Thirty mountain treks, from weekend walks to high-altitude crossings, each with 
 
 ## 🎨 Design
 
-A warm travel palette drawn from India itself, defined in [`src/theme.css`](src/theme.css):
+A "Himalayan trail" look, defined in [`src/theme.css`](src/theme.css) on top of the base layout in `src/index.css`:
 
 <p>
-  <img alt="Saffron" src="https://img.shields.io/badge/saffron-%23e2682b-e2682b?style=flat-square">
-  <img alt="Marigold" src="https://img.shields.io/badge/marigold-%23f2a53a-f2a53a?style=flat-square">
-  <img alt="Terracotta" src="https://img.shields.io/badge/terracotta-%23c2553a-c2553a?style=flat-square">
-  <img alt="Sea teal" src="https://img.shields.io/badge/sea_teal-%231a8e96-1a8e96?style=flat-square">
-  <img alt="Indigo" src="https://img.shields.io/badge/indigo-%2314304a-14304a?style=flat-square">
-  <img alt="Sand" src="https://img.shields.io/badge/sand-%23fbf4e8-fbf4e8?style=flat-square&labelColor=8a7a60">
+  <img alt="Pine" src="https://img.shields.io/badge/pine-%23133f37-133f37?style=flat-square">
+  <img alt="Prayer-flag yellow" src="https://img.shields.io/badge/prayer_flag-%23f2c230-f2c230?style=flat-square">
+  <img alt="Glacier" src="https://img.shields.io/badge/glacier-%231f6e86-1f6e86?style=flat-square">
+  <img alt="Ice" src="https://img.shields.io/badge/ice-%23e4eeed-e4eeed?style=flat-square&labelColor=50605c">
+  <img alt="Snow" src="https://img.shields.io/badge/snow-%23f6f8f7-f6f8f7?style=flat-square&labelColor=50605c">
 </p>
 
-- Each mood has its own colour: **drive & rail** blue, **trek & trails** green, **coast** teal, **culture** terracotta, **nature** leaf and **slow living** gold.
-- Rounded photo cards with soft shadows, a sunrise gradient on buttons, and a night-sky planner.
-- Playfair Display for headings and DM Sans for text.
+- Deodar pine for structure, glacier blue for links and icons, and prayer-flag yellow kept for actions: search, add to trip, plan.
+- One typeface, [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), with its narrow width used for display type. Body text is at least 15–16px.
+- A contour-line hero with real destination photos, mood tiles that open Explore pre-filtered, a "good to go this month" row and a three-step guide to planning.
+- Explore filters by kind of trip, by text and by travel month (parsed from each guide's best-time note).
+- A header trip counter, a working mobile menu, and a planner that asks for places first.
 
 ## 🚀 Quick start
-
-Requires **Node.js 24.15 or newer** (the backend uses Node's built-in SQLite module).
 
 ```bash
 npm install
 npm run dev
 ```
 
-This starts the Vite frontend and the Express API together. Open the URL Vite prints. Accounts and trips are written to `data/travel-planner.sqlite`.
-
-To run it as a production app, where one Node server serves the built site and `/api`:
-
-```bash
-npm run build
-npm start
-```
-
-Set `PORT` to change the port and `ROAM_DB_PATH` to store the database elsewhere.
+This starts Vite and the API in `wrangler dev` (port 3001) together, with a local D1 database in `.wrangler/`. Open the URL Vite prints. The first run applies the migrations in `migrations/` to the local database.
 
 <details>
 <summary><b>⚙️ Configuration</b></summary>
 
-Copy `.env.example` to `.env` for local development.
+Everything is optional. Set secrets with `npx wrangler secret put NAME` (or in `.dev.vars` for local development):
 
-| Variable | Purpose |
+| Secret | Purpose |
 | --- | --- |
-| `PORT` | Port the server listens on |
-| `ROAM_DB_PATH` | Path to the SQLite database |
-| `ROAM_PUBLIC_URL` | Public HTTPS address, used in email links |
+| `ROAM_PUBLIC_URL` | Public HTTPS address used in email links (defaults to the request's origin) |
 | `RESEND_API_KEY` | Resend key for verification and reset emails |
 | `ROAM_EMAIL_FROM` | Verified sender, e.g. `Himvoya <no-reply@your-domain.example>` |
 | `ROAM_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (public) |
-| `ROAM_TURNSTILE_SECRET_KEY` | Turnstile secret (server only) |
+| `ROAM_TURNSTILE_SECRET_KEY` | Turnstile secret |
 | `ROAM_ADMIN_TOKEN` | Optional token for `GET /api/admin/analytics` |
 
-Resend credentials and the Turnstile secret are read only by the Node API and must never use a `VITE_` prefix. The Turnstile site key is returned by `/api/public-config`.
-
-Production requires a complete Turnstile key pair for sign-up, sign-in, verification resend and password-reset requests. Local development runs without CAPTCHA keys. Without email delivery, local development prints action links in the API terminal, and production refuses new registrations until delivery is configured. Users from before email verification was added are treated as verified.
+Without Resend, new accounts are marked verified at sign-up (there is no way to confirm the address) and password-reset emails are unavailable. With Resend configured, sign-up requires email verification. The security check turns on once both Turnstile keys are set; add the Worker's hostname to the Turnstile widget.
 
 </details>
 
-## ☁️ Deploy to Render
+## ☁️ Deploy to Cloudflare
 
-The repo includes a [Render Blueprint](render.yaml) for a free Node web service. Connect the repository in Render and apply it.
+The site and API deploy as one Worker with [static assets](https://developers.cloudflare.com/workers/static-assets/) and a [D1](https://developers.cloudflare.com/d1/) database, configured in [`wrangler.jsonc`](wrangler.jsonc).
 
-1. After the service gets its public URL, set `ROAM_PUBLIC_URL` to that HTTPS address.
-2. To enable accounts, add `RESEND_API_KEY`, `ROAM_EMAIL_FROM`, `ROAM_TURNSTILE_SITE_KEY` and `ROAM_TURNSTILE_SECRET_KEY` in the service settings, and configure Turnstile for the assigned hostname.
-3. Keep secrets in Render, never in GitHub.
-
-> [!WARNING]
-> The free service stores the database at `/tmp/travel-planner.sqlite`, because free services cannot attach persistent disks. **Render clears local files when the service sleeps, restarts or redeploys, so saved accounts and trips can be lost.** It also sleeps after 15 minutes without traffic and can take about a minute to wake. Use it as a public demo, not for important data. Durable storage needs a paid service with a [persistent disk](https://render.com/docs/disks). See [Render's free-service limits](https://render.com/docs/free).
+```bash
+npx wrangler d1 create himvoya-db      # once; put the returned id in wrangler.jsonc
+npm run db:migrate                     # apply migrations to the remote database
+npm run deploy                         # build the site and deploy the Worker
+```
 
 ## 🔌 API
 
@@ -217,34 +197,33 @@ The repo includes a [Render Blueprint](render.yaml) for a free Node web service.
 <details>
 <summary><b>🔒 Security and data</b></summary>
 
-**Sessions and ownership.** Trip requests include an `x-roam-session` UUID generated in the browser, which scopes anonymous drafts. Signed-in trip reads, writes and deletes are scoped to the authenticated user ID in every SQL query. SQLite has no native row-level security, so the API layer enforces ownership. Account sessions use a separate HttpOnly cookie, and only a hash of the random session token is stored. Passwords are salted and hashed with Node's scrypt.
+**Sessions and ownership.** Trip requests include an `x-roam-session` UUID generated in the browser, which scopes anonymous drafts. Signed-in trip reads, writes and deletes are scoped to the authenticated user ID in every SQL query. D1 has no row-level security, so the API layer enforces ownership. Account sessions use a separate HttpOnly, Secure cookie, and only a SHA-256 hash of the random session token is stored. Passwords are salted and hashed with PBKDF2-SHA256 (100,000 iterations) through Web Crypto.
 
-**Email and recovery.** Registration requires email verification. Verification and reset links are single-use tokens stored as hashes; reset links last 1 hour and verification links 24 hours.
+**Email and recovery.** With email delivery configured, registration requires email verification. Verification and reset links are single-use tokens stored as hashes; reset links last 1 hour and verification links 24 hours.
 
-**Rate limiting.** Account endpoints allow at most 12 attempts per IP in a 15-minute window. The limiter lives in process memory, so it resets on restart and is not shared between instances; use a shared store such as Redis if you run several.
+**Rate limiting.** Account endpoints allow at most 12 attempts per IP in a 15-minute window. The limiter lives in Worker memory, so each instance keeps its own count; add [Cloudflare rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/) for a shared limit.
 
 **Analytics and errors.** First-party analytics store daily route counts, not user IDs or IP addresses. React and API errors are grouped by a one-way message digest, route and error type; raw client error messages are not stored. Analytics expire after 365 days and error groups after 90. With `ROAM_ADMIN_TOKEN` set, `GET /api/admin/analytics` accepts it in the `x-roam-admin-token` header from a trusted environment. Never put this token in the frontend.
 
-**Backups.** The server takes SQLite snapshots with Node's online backup API at startup and every 24 hours, keeping up to 14 in a `backups/` folder next to the database. To restore, stop the app, replace the database with a snapshot and restart. Snapshots live on the same machine, so keep an encrypted off-host copy if the app holds real user data.
+**Backups.** D1 keeps [Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) point-in-time recovery for the last 30 days. Use `npx wrangler d1 export himvoya-db --remote --output backup.sql` for an off-site copy.
 
 </details>
 
 ## 🧱 Project structure
 
 ```text
-server.mjs                      Express API, SQLite storage, backups, static hosting
+worker/index.js                 Cloudflare Worker: API routes, D1 storage, auth
+migrations/                     D1 schema
+wrangler.jsonc                  Worker, static assets and D1 configuration
 src/App.tsx                     Routes, original destination data, explore pages and trip planner
 src/data/more-india-places.ts   Treks, hill towns, cities, coast and wildlife guides
 src/data/place-photos.ts        Verified, credited photos for every guide
-src/theme.css                   Travel colour theme layered over index.css
-src/components/                 Guides, auth, onboarding, header, legal pages
-src/components/ui/              Liquid Sculpture particle hero (shadcn-compatible)
+src/theme.css                   Himalayan trail theme layered over index.css
+src/lib/seasons.ts              Turns best-time notes into months for the month filter
+src/components/                 Home page, guides, auth, onboarding, header, legal pages
 scripts/screenshots.mjs         Regenerates the README screenshots
 scripts/check-photos.mjs        Checks every guide photo loads
-render.yaml                     Render Blueprint
 ```
-
-To refresh the screenshots, run `npm run build` and then `node scripts/screenshots.mjs` (it needs Chrome or Edge installed).
 
 ## 📝 Notes
 

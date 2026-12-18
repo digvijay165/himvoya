@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "himvoya",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "himvoya-db",
+      "database_id": "0dc8ae85-81b2-4948-a37b-51d873bc6317",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+  // Optional secrets (wrangler secret put NAME): RESEND_API_KEY, ROAM_EMAIL_FROM,
+  // ROAM_TURNSTILE_SITE_KEY, ROAM_TURNSTILE_SECRET_KEY, ROAM_ADMIN_TOKEN, ROAM_PUBLIC_URL
+}

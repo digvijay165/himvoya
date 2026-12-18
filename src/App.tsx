@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
@@ -18,7 +17,8 @@ import {
   TrainFront,
   Footprints,
 } from 'lucide-react'
-import SculptureHero from '@/components/ui/liquid-sculpture-hero'
+import HomePage from '@/components/home-page'
+import { goodInMonth, monthNames, shortBestTime } from '@/lib/seasons'
 import DestinationGuide from '@/components/destination-guide'
 import type { PlaceGuideData } from '@/components/destination-guide'
 import { moreIndiaPlaces } from '@/data/more-india-places'
@@ -663,7 +663,6 @@ function withPhotos(place: PlaceSeed): Destination {
 const destinationSeed: Destination[] = [...indiaSeed, ...foreignSeed].map(withPhotos)
 
 const categories: Category[] = ['All', 'Drive & rail', 'Trek & trails', 'Coast', 'Culture', 'Nature', 'Slow living']
-const heroImage = 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=2200&q=90'
 
 type StoredState = { pickedIds: string[]; savedTrip: SavedTrip | null; customDestinations: Destination[] }
 type BackendStatus = 'connecting' | 'connected' | 'offline'
@@ -683,7 +682,7 @@ type WorldPlace = {
   photosLoading?: boolean
 }
 type AccountUser = { id: string; email: string }
-type AppRoute = { page: string; detailId?: string; token?: string; email?: string }
+type AppRoute = { page: string; detailId?: string; token?: string; email?: string; mood?: string; q?: string; month?: string }
 type WorldPhoto = { src: string; label: string; url: string }
 
 function readStoredState(): StoredState {
@@ -753,7 +752,7 @@ function routeFromHash(): AppRoute {
     '#destinations': 'places', '#planner': 'planner', '#about': 'about',
   }
   const page = pages[path] ?? pages[`#${path}`] ?? (path ? 'not-found' : 'home')
-  return { page, token: params.get('token') ?? undefined, email: params.get('email') ?? undefined }
+  return { page, token: params.get('token') ?? undefined, email: params.get('email') ?? undefined, mood: params.get('mood') ?? undefined, q: params.get('q') ?? undefined, month: params.get('month') ?? undefined }
 }
 
 async function accountApiRequest<T>(sessionId: string, path: string, method: 'GET' | 'POST' | 'DELETE' = 'GET', body?: unknown): Promise<T> {
@@ -806,6 +805,7 @@ function App() {
   const [backendStatus, setBackendStatus] = useState<BackendStatus>('connecting')
   const [category, setCategory] = useState<Category>('All')
   const [query, setQuery] = useState('')
+  const [month, setMonth] = useState<number | null>(null)
   const [worldQuery, setWorldQuery] = useState('')
   const [worldPlaces, setWorldPlaces] = useState<WorldPlace[]>([])
   const [worldSearchBusy, setWorldSearchBusy] = useState(false)
@@ -880,9 +880,10 @@ function App() {
       const matchesCategory = category === 'All' || destination.category === category
       const guideSearchText = [destination.location, ...(destination.highlights ?? []).flatMap((highlight) => [highlight.name, highlight.area])].join(' ')
       const matchesQuery = !normalizedQuery || `${destination.city} ${destination.country} ${destination.region} ${destination.note} ${guideSearchText}`.toLowerCase().includes(normalizedQuery)
-      return matchesCategory && matchesQuery
+      const matchesMonth = month === null || goodInMonth(destination.bestTime, month)
+      return matchesCategory && matchesQuery && matchesMonth
     })
-  }, [category, destinations, query, route.page])
+  }, [category, destinations, month, query, route.page])
 
   useEffect(() => {
     try {
@@ -895,13 +896,15 @@ function App() {
   }, [destinations, pickedIds, savedTrip])
 
   useEffect(() => {
-    setCategory('All')
-    setQuery('')
+    setCategory(categories.includes(route.mood as Category) ? route.mood as Category : 'All')
+    setQuery(route.q ?? '')
+    const routeMonth = Number(route.month)
+    setMonth(route.month !== undefined && Number.isInteger(routeMonth) && routeMonth >= 0 && routeMonth < 12 ? routeMonth : null)
     setAuthError('')
     setWorldQuery('')
     setWorldPlaces([])
     setWorldSearchError('')
-  }, [route.page])
+  }, [route.page, route.mood, route.q, route.month])
 
   useEffect(() => {
     if (route.token) {
@@ -1122,7 +1125,13 @@ function App() {
     setAuthNotice('')
     try {
       if (mode === 'register') {
-        const result = await accountApiRequest<{ verificationRequired: boolean; emailSent: boolean }>(sessionId, '/register', 'POST', { email, password, captchaToken })
+        const result = await accountApiRequest<{ verificationRequired: boolean; emailSent: boolean; user?: AccountUser }>(sessionId, '/register', 'POST', { email, password, captchaToken })
+        if (!result.verificationRequired && result.user) {
+          setAuthUser(result.user)
+          await restoreAccountTrip()
+          navigate('#/welcome')
+          return
+        }
         if (result.verificationRequired) {
           setAuthNotice(result.emailSent
             ? 'Your account is ready. Check your inbox for the verification link.'
@@ -1345,168 +1354,160 @@ function App() {
 
   return (
     <div className="site-shell" id="top">
-      <SiteHeader page={route.page} userEmail={authUser?.email ?? null} />
-      {route.page === 'home' && <SculptureHero
-        src={heroImage}
-        darkSrc={heroImage}
-        mobileSrc={heroImage}
-        mobileDarkSrc={heroImage}
-        imageAlt="A mountain valley in India"
-        brand="Himvoya /"
-        navLinks={[]}
-        showNav={false}
-        navCta={{ label: 'Start planning', href: '#/planner' }}
-        eyebrow="A little more you, a little less itinerary"
-        headline={'India is\nwaiting for you.'}
-        headlineAccent="waiting"
-        body="Take the mountain road, catch a little train, find a trail, or stay by the sea. Plan India your way, one good stop at a time."
-        primaryCta={{ label: 'Plan your India trip', href: '#/planner' }}
-        secondaryCta={{ label: 'Explore India', href: '#/places' }}
-        background="#fbf4e8"
-        darkBackground="#14304a"
-        textColor="#14304a"
-        accentColor="#e2682b"
-        height="min(860px, 100svh)"
-        sculptureScale={0.92}
-        mobileSculptureScale={1.15}
-        sculptureY={-4}
-        particleDensity={0.72}
-        strength={0.9}
-        radius={250}
-        liquid={0.75}
-        turbulence={0.7}
-        intro
-        backdropText="SOMEWHERE"
-      />}
+      <SiteHeader page={route.page} userEmail={authUser?.email ?? null} tripCount={pickedIds.length} />
 
       <main>
-        {(route.page === 'home' || route.page === 'about') && <section className="intro-strip" id="about">
-          <div className="intro-copy">
-            <span className="eyebrow"><span className="eyebrow-mark" />A good way to see India</span>
-            <h2>Take the long way.<br /><em>Keep the good bits.</em></h2>
-          </div>
-          <p className="intro-description">From Himalayan drives and heritage trains to coastal days, local food, temples, city walks, and quiet backwaters, bring your whole trip into one thoughtful plan.</p>
-          <a className="round-link" href="#/planner" aria-label="Go to trip planner"><ArrowDown size={19} strokeWidth={1.6} /></a>
+        {route.page === 'home' && <HomePage destinations={destinations} pickedIds={pickedIds} onToggle={toggleDestination} onNavigate={navigate} />}
+
+        {route.page === 'about' && <section className="page-intro about-intro" id="about">
+          <h1>Himvoya is a travel planner built around India.</h1>
+          <p>From Himalayan drives and heritage trains to coastal days, local food, temples, city walks and quiet backwaters, it brings the whole trip into one plan you can change as you go.</p>
         </section>}
 
         {route.page === 'about' && <section className="about-content">
-          <div><span className="eyebrow"><span className="eyebrow-mark" />One place to bring it together</span><h2>Plan the journey.<br /><em>Leave room to wander.</em></h2></div>
+          <h2>What it helps with</h2>
           <div className="about-feature-grid">
-            <article><CarFront size={20} /><span>01 · GETTING THERE</span><h3>Roads & rides</h3><p>Build a route around hill drives, local transfers, and the scenic stretches between places. Check live road and weather conditions before you leave.</p></article>
-            <article><TrainFront size={20} /><span>02 · THE JOURNEY</span><h3>Trains & connections</h3><p>Keep heritage train rides and rail connections in the plan, then verify schedules and tickets with the official railway before travel.</p></article>
-            <article><Footprints size={20} /><span>03 · OUT THERE</span><h3>Trails & small discoveries</h3><p>Find trekking ideas, local food, markets, landmarks, and day trips. Use local guides and current visitor advice for conditions and access.</p></article>
+            <article><CarFront size={22} /><h3>Roads and rides</h3><p>Build a route around hill drives, local transfers and the scenic stretches between places. Check live road and weather conditions before you leave.</p></article>
+            <article><TrainFront size={22} /><h3>Trains and connections</h3><p>Keep heritage train rides and rail connections in the plan, then verify schedules and tickets with the official railway before travel.</p></article>
+            <article><Footprints size={22} /><h3>Trails and small discoveries</h3><p>Find trekking ideas, local food, markets, landmarks and day trips. Use local guides and current visitor advice for conditions and access.</p></article>
           </div>
-          <div className="about-explore-links"><a href="#/places">Explore India <ArrowRight size={15} /></a><a href="#/world">Explore the world <ArrowRight size={15} /></a><a href="#/planner">Open trip planner <ArrowRight size={15} /></a></div>
+          <div className="about-explore-links"><a className="btn-primary" href="#/places">Explore India</a><a className="btn-quiet" href="#/world">Explore the world <ArrowRight size={15} /></a><a className="btn-quiet" href="#/planner">Open the trip planner <ArrowRight size={15} /></a></div>
         </section>}
 
-        {(route.page === 'places' || route.page === 'world') && <section className={`discover-section ${route.page === 'world' ? 'world-discover-section' : ''}`} id={route.page === 'world' ? 'world-destinations' : 'destinations'}>
-          <div className="section-head">
-            <div>
-              <div className="section-kicker"><span>{route.page === 'world' ? '02' : '01'}</span><span className="section-rule" />{route.page === 'world' ? 'Beyond India' : 'India, at your pace'}</div>
-              <h2>{route.page === 'world' ? <>The wider <em>world.</em></> : <>Find your <em>India.</em></>}</h2>
-              <p className="section-subtitle">{route.page === 'world' ? 'Search cities around the world, or browse a few faraway favorites.' : 'Hill roads, heritage railways, trails, coastlines, and places worth slowing down for.'}</p>
-            </div>
-            <label className="search-box">
-              <Search size={17} strokeWidth={1.7} />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places or feelings" aria-label="Search destinations" />
-              {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={15} /></button>}
-            </label>
-          </div>
-
-          {(route.page === 'world' || route.page === 'places') && <div className={`world-search-panel ${route.page === 'places' ? 'india-search-panel' : ''}`}>
-            <div className="world-search-copy"><span className="section-kicker"><span>SEARCH</span><span className="section-rule" />{route.page === 'world' ? 'Places across the globe' : 'Places across India'}</span><h3>{route.page === 'world' ? 'Where would you like to go?' : 'Find a place anywhere in India.'}</h3><p>{route.page === 'world' ? 'Search worldwide cities and towns to see photo previews, then open a guide and add a place to your trip.' : 'Search Indian cities and towns beyond the featured guide collection to see photo previews and open a place guide.'}</p></div>
+        {(route.page === 'places' || route.page === 'world') && (() => {
+          const isWorld = route.page === 'world'
+          const regionalPlaces = worldPlaces.filter((place) => isWorld ? place.country !== 'India' : place.country === 'India')
+          const searchPanel = <div className={`world-search-panel ${isWorld ? '' : 'india-search-panel'}`}>
+            <div className="world-search-copy"><h3>{isWorld ? 'Search any city or town in the world' : 'Not in our guides? Search any town in India.'}</h3><p>{isWorld ? 'See photo previews, then open a guide and add the place to your trip.' : 'We’ll find it on the map, pull in photos and build a quick guide you can add to your trip.'}</p></div>
             <form className="world-search-form" onSubmit={(event) => { void searchWorldPlaces(event) }}>
-              <label className="world-query"><Search size={18} /><input value={worldQuery} onChange={(event) => setWorldQuery(event.target.value)} placeholder={route.page === 'world' ? 'Try Kyoto, Nairobi, Lima…' : 'Try Varanasi, Coorg, Jaisalmer…'} aria-label={route.page === 'world' ? 'Search worldwide cities and towns' : 'Search Indian cities and towns'} /></label>
-              <button type="submit" disabled={worldSearchBusy}><span>{worldSearchBusy ? 'Searching…' : route.page === 'world' ? 'Search the world' : 'Search India'}</span><ArrowRight size={16} /></button>
+              <label className="world-query"><Search size={18} /><input value={worldQuery} onChange={(event) => setWorldQuery(event.target.value)} placeholder={isWorld ? 'Try Kyoto, Nairobi or Lima' : 'Try Chitkul, Majuli or Gokarna'} aria-label={isWorld ? 'Search worldwide cities and towns' : 'Search Indian cities and towns'} /></label>
+              <button type="submit" disabled={worldSearchBusy}><span>{worldSearchBusy ? 'Searching…' : 'Find place'}</span><ArrowRight size={16} /></button>
             </form>
             <p className="world-attribution">Location data from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>, based on <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a>.</p>
             {worldSearchError && <p className="world-search-error" role="status">{worldSearchError}</p>}
-            {worldPlaces.filter((place) => route.page === 'places' ? place.country === 'India' : place.country !== 'India').length > 0 && <div className="world-results-grid">
-              {worldPlaces.filter((place) => route.page === 'places' ? place.country === 'India' : place.country !== 'India').map((place) => <article className="world-result-card" key={place.id}>
+            {regionalPlaces.length > 0 && <div className="world-results-grid">
+              {regionalPlaces.map((place) => <article className="world-result-card" key={place.id}>
                 <button className="world-result-photo" type="button" onClick={() => { void addWorldPlace(place) }} disabled={addingPlaceId === place.id} aria-label={`Open the ${place.city} place guide`}>
                   <img src={place.photos?.[0]?.src || fallbackTravelImage} alt={`${place.city} destination`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackTravelImage }} />
                   <span>{addingPlaceId === place.id ? 'Opening guide…' : place.photosLoading ? 'Finding a place photo…' : 'Open place guide'} <ArrowUpRight size={13} /></span>
                 </button>
                 <div className="world-result-mark"><MapPin size={16} /><span>{place.country}</span></div>
-                <div className="world-result-content"><span>{place.region || place.country}</span><h4>{place.city}</h4><p>{place.location}</p><small>{place.timezone ? `Local time zone · ${place.timezone}` : 'Location found worldwide'}</small>{place.photos?.[0] && <a className="world-photo-credit" href={place.photos[0].url} target="_blank" rel="noreferrer">Photo: {place.photos[0].label}</a>}</div>
+                <div className="world-result-content"><span>{place.region || place.country}</span><h4>{place.city}</h4><p>{place.location}</p><small>{place.timezone ? `Local time zone: ${place.timezone}` : 'Location found worldwide'}</small>{place.photos?.[0] && <a className="world-photo-credit" href={place.photos[0].url} target="_blank" rel="noreferrer">Photo: {place.photos[0].label}</a>}</div>
                 <button type="button" onClick={() => { void addWorldPlace(place) }} disabled={addingPlaceId === place.id}>
-                  {addingPlaceId === place.id ? 'Loading place…' : pickedIds.includes(place.id) ? 'View trip place' : 'Add place & photos'} <ArrowRight size={14} />
+                  {addingPlaceId === place.id ? 'Loading place…' : pickedIds.includes(place.id) ? 'View trip place' : 'Add place and photos'} <ArrowRight size={14} />
                 </button>
               </article>)}
-              {worldPlaces.every((place) => route.page === 'places' ? place.country !== 'India' : place.country === 'India') && <p className="world-search-error">No {route.page === 'places' ? 'Indian' : 'foreign'} matches in these results. Try another nearby city.</p>}
+              {worldPlaces.length > 0 && regionalPlaces.length === 0 && <p className="world-search-error">No {isWorld ? 'foreign' : 'Indian'} matches in these results. Try another nearby city.</p>}
             </div>}
-          </div>}
-
-          <div className="category-row" role="group" aria-label="Filter destinations by feeling">
-            {categories.map((item) => (
-              <button key={item} type="button" className={`category-pill ${category === item ? 'active' : ''}`} data-category={item} onClick={() => setCategory(item)} aria-pressed={category === item}>
-                {item}
-              </button>
-            ))}
-            <span className="destination-count">{filteredDestinations.length} {route.page === 'world' ? 'international places' : 'India places'}</span>
           </div>
-
-          {filteredDestinations.length > 0 ? (
-            <div className="destination-grid">
-              {filteredDestinations.map((destination, index) => {
-                const isPicked = pickedIds.includes(destination.id)
-                return (
-                  <article className={`destination-card destination-card-${index % 3}`} data-category={destination.category} key={destination.id}>
-                    <div className="destination-visual">
-                      <a className="destination-photo" href={`#/place/${encodeURIComponent(destination.id)}`} style={{ backgroundImage: `url("${destination.image}"), url("${fallbackTravelImage}")` }} aria-label={`Open the ${destination.city}, ${destination.country} travel guide`}>
-                        <div className="photo-shade" />
-                        <span className="destination-category">{destination.category}</span>
-                        <div className="destination-photo-copy">
-                          <span>{destination.region}</span>
-                          <h3>{destination.city}</h3>
-                          <p>{destination.country}</p>
-                        </div>
-                        <span className="destination-open-cue"><ArrowUpRight size={14} /> View place guide</span>
-                      </a>
-                      <button className={`add-place ${isPicked ? 'is-picked' : ''}`} type="button" onClick={() => toggleDestination(destination.id)} aria-label={isPicked ? `Remove ${destination.city} from trip` : `Add ${destination.city} to trip`} aria-pressed={isPicked}>
-                        {isPicked ? <Check size={17} /> : <Plus size={18} />}
-                      </button>
-                    </div>
-                    <div className="destination-meta">
-                      <span>{destination.note}</span>
-                      <span className="meta-days">{destination.from}</span>
-                    </div>
-                    <button className="destination-guide-link" type="button" onClick={() => navigate(`#/place/${encodeURIComponent(destination.id)}`)}>
-                      <span><MapPin size={13} />{destination.location || `${destination.city}, ${destination.country}`}</span>
-                      <strong>Explore place guide <ArrowUpRight size={14} /></strong>
-                    </button>
-                  </article>
-                )
-              })}
-              {route.page === 'places' && query.trim() && !destinations.some((destination) => destination.city.toLowerCase() === query.trim().toLowerCase()) && (
-                <button className="custom-place-card" type="button" onClick={addCustomDestination}>
-                  <span className="custom-icon"><Plus size={18} /></span>
-                  <span className="custom-label">Take the road less known</span>
-                  <strong>Add “{query.trim()}”</strong>
-                  <span className="custom-hint">Make your own stop</span>
-                </button>
-              )}
+          const filtersActive = category !== 'All' || query.trim() !== '' || month !== null
+          return <section className={`discover-section ${isWorld ? 'world-discover-section' : ''}`} id={isWorld ? 'world-destinations' : 'destinations'}>
+            <div className="page-intro">
+              <h1>{isWorld ? 'Places beyond India' : 'Explore India'}</h1>
+              <p>{isWorld ? 'A few faraway favourites with full guides, plus a search for any city on the map.' : 'Hill roads, heritage railways, trails, coastlines and places worth slowing down for. Filter by the kind of trip and the month you’re travelling.'}</p>
             </div>
-          ) : (
-            <div className="no-results"><Compass size={22} /><p>No places found for that search yet.</p><button type="button" onClick={addCustomDestination}>Add it to your route <ArrowRight size={15} /></button></div>
-          )}
-          <div className="discover-note"><span className="note-line" />Every place is a starting point, never a checklist.<span className="note-line" /></div>
-          {route.page === 'places' && <div className="india-experience-strip"><span>Pick your kind of journey</span><a href="#/places">India</a><a href="#/world">Foreign places <ArrowUpRight size={14} /></a><a href="#/planner">Your shared trip planner <ArrowUpRight size={14} /></a></div>}
-        </section>}
+
+            {isWorld && searchPanel}
+
+            <div className="filter-bar">
+              <label className="search-box">
+                <Search size={17} strokeWidth={1.8} />
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isWorld ? 'Filter these guides' : 'Filter by place, region or sight'} aria-label="Filter destinations" />
+                {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear filter"><X size={15} /></button>}
+              </label>
+              <label className="month-select">
+                <CalendarDays size={16} />
+                <select value={month ?? ''} onChange={(event) => setMonth(event.target.value === '' ? null : Number(event.target.value))} aria-label="Travel month">
+                  <option value="">Any month</option>
+                  {monthNames.map((name, index) => <option key={name} value={index}>Good in {name}</option>)}
+                </select>
+              </label>
+              <div className="category-row" role="group" aria-label="Filter by kind of trip">
+                {categories.map((item) => (
+                  <button key={item} type="button" className={`category-pill ${category === item ? 'active' : ''}`} data-category={item} onClick={() => setCategory(item)} aria-pressed={category === item}>
+                    {item === 'All' ? 'All trips' : item}
+                  </button>
+                ))}
+              </div>
+              <p className="destination-count" aria-live="polite">{filteredDestinations.length} {filteredDestinations.length === 1 ? 'guide' : 'guides'}{filtersActive && <button type="button" onClick={() => { setCategory('All'); setQuery(''); setMonth(null) }}>Clear filters</button>}</p>
+            </div>
+
+            {filteredDestinations.length > 0 ? (
+              <div className="destination-grid">
+                {filteredDestinations.map((destination) => {
+                  const isPicked = pickedIds.includes(destination.id)
+                  return (
+                    <article className="destination-card" data-category={destination.category} key={destination.id}>
+                      <div className="destination-visual">
+                        <a className="destination-photo" href={`#/place/${encodeURIComponent(destination.id)}`} style={{ backgroundImage: `url("${destination.image}"), url("${fallbackTravelImage}")` }} aria-label={`Open the ${destination.city}, ${destination.country} travel guide`}>
+                          <div className="photo-shade" />
+                          <span className="destination-category">{destination.category}</span>
+                          <div className="destination-photo-copy">
+                            <span>{destination.region}</span>
+                            <h3>{destination.city}</h3>
+                          </div>
+                        </a>
+                        <button className={`add-place ${isPicked ? 'is-picked' : ''}`} type="button" onClick={() => toggleDestination(destination.id)} aria-label={isPicked ? `Remove ${destination.city} from trip` : `Add ${destination.city} to trip`} aria-pressed={isPicked}>
+                          {isPicked ? <Check size={17} /> : <Plus size={18} />}
+                          <span>{isPicked ? 'In your trip' : 'Add to trip'}</span>
+                        </button>
+                      </div>
+                      <div className="destination-meta">
+                        <p>{destination.note}</p>
+                        <dl>
+                          <div><dt>Stay</dt><dd>{destination.from.replace(/ feels right$/, '')}</dd></div>
+                          {destination.bestTime && <div><dt>Best time</dt><dd>{shortBestTime(destination.bestTime)}</dd></div>}
+                        </dl>
+                      </div>
+                    </article>
+                  )
+                })}
+                {!isWorld && query.trim() && !destinations.some((destination) => destination.city.toLowerCase() === query.trim().toLowerCase()) && (
+                  <button className="custom-place-card" type="button" onClick={addCustomDestination}>
+                    <span className="custom-icon"><Plus size={18} /></span>
+                    <strong>Add “{query.trim()}” as your own stop</strong>
+                    <span className="custom-hint">It goes straight into your trip, even without a guide.</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="no-results"><Compass size={24} /><p>No guides match these filters.</p><button type="button" onClick={() => { setCategory('All'); setQuery(''); setMonth(null) }}>Clear filters</button>{!isWorld && query.trim() && <button type="button" onClick={addCustomDestination}>Add “{query.trim()}” to your trip <ArrowRight size={15} /></button>}</div>
+            )}
+
+            {!isWorld && searchPanel}
+          </section>
+        })()}
 
         {route.page === 'planner' && <section className="planner-section" id="planner">
           <div className="planner-heading">
             <div>
-              <div className="section-kicker"><span>02</span><span className="section-rule" />Make it yours</div>
-              <h2>Your trip, <em>your tempo.</em></h2>
-              <p className="section-subtitle">Gather a few good places. We’ll sketch the days in between.</p>
+              <h1>Trip planner</h1>
+              <p className="section-subtitle">Gather a few places, set the shape of the trip, and get a first draft of the days in between.</p>
             </div>
-            <div className="planner-stamp"><Compass size={18} /><span>Made for wandering</span><span className={`backend-badge ${backendStatus}`}><span />{backendStatus === 'connected' ? 'Backend connected' : backendStatus === 'connecting' ? 'Connecting' : 'Local mode'}</span></div>
+            <div className="planner-stamp"><span className={`backend-badge ${backendStatus}`}><span />{backendStatus === 'connected' ? (authUser ? 'Saving to your account' : 'Saving automatically') : backendStatus === 'connecting' ? 'Connecting…' : 'Saving on this device only'}</span></div>
           </div>
 
           <div className="planner-layout">
             <form className="planner-form" onSubmit={buildItinerary}>
-              <div className="form-topline"><span className="form-step">A</span><div><h3>Choose your pace</h3><p>Start with the shape of the trip.</p></div></div>
+              <div className="selected-stops">
+                <div className="stops-heading"><div><span className="form-step">A</span><div><h3>Your places</h3><p>{picked.length ? `${picked.length} stop${picked.length === 1 ? '' : 's'} in the making` : 'A route with room to breathe'}</p></div></div><div className="planner-explore-links"><a href="#/places">Explore India <ArrowUpRight size={14} /></a><a href="#/world">Foreign places <ArrowUpRight size={14} /></a></div></div>
+                {picked.length ? (
+                  <ul className="stop-list">
+                    {picked.map((destination, index) => (
+                      <li key={destination.id}>
+                        <span className="stop-number">{String(index + 1).padStart(2, '0')}</span>
+                        <img src={destination.image} alt="" />
+                        <a className="stop-name" href={`#/place/${encodeURIComponent(destination.id)}`}><strong>{destination.city}</strong><small>{destination.country}</small></a>
+                        <button type="button" className="remove-stop" onClick={() => toggleDestination(destination.id)} aria-label={`Remove ${destination.city}`}><X size={15} /></button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <a className="empty-stops" href="#/places"><span className="empty-pin"><MapPin size={17} /></span><span>Pick the first dot on your map</span><ArrowRight size={15} /></a>
+                )}
+              </div>
+
+              <div className="form-topline"><span className="form-step">B</span><div><h3>Choose your pace</h3><p>Start with the shape of the trip.</p></div></div>
               <div className="form-grid">
                 <label className="field field-date">
                   <span><CalendarDays size={15} /> Leaving</span>
@@ -1562,24 +1563,6 @@ function App() {
                 </div>
               </div>
 
-              <div className="selected-stops">
-                <div className="stops-heading"><div><span className="form-step">B</span><div><h3>Your places</h3><p>{picked.length ? `${picked.length} stop${picked.length === 1 ? '' : 's'} in the making` : 'A route with room to breathe'}</p></div></div><div className="planner-explore-links"><a href="#/places">Explore India <ArrowUpRight size={14} /></a><a href="#/world">Foreign places <ArrowUpRight size={14} /></a></div></div>
-                {picked.length ? (
-                  <ul className="stop-list">
-                    {picked.map((destination, index) => (
-                      <li key={destination.id}>
-                        <span className="stop-number">{String(index + 1).padStart(2, '0')}</span>
-                        <img src={destination.image} alt="" />
-                        <a className="stop-name" href={`#/place/${encodeURIComponent(destination.id)}`}><strong>{destination.city}</strong><small>{destination.country}</small></a>
-                        <button type="button" className="remove-stop" onClick={() => toggleDestination(destination.id)} aria-label={`Remove ${destination.city}`}><X size={15} /></button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <a className="empty-stops" href="#/places"><span className="empty-pin"><MapPin size={17} /></span><span>Pick the first dot on your map</span><ArrowRight size={15} /></a>
-                )}
-              </div>
-
               <button className="build-button" type="submit" disabled={backendStatus === 'connecting'}><span>{backendStatus === 'connecting' ? 'Connecting to planner…' : 'Sketch my itinerary'}</span><ArrowRight size={17} /></button>
               {notice && <p className="form-notice" role="status">{notice}</p>}
               <p className="form-footnote">{backendStatus === 'connected' ? 'Your first draft is stored in the trip database and on this device.' : 'Your first draft is saved on this device until the backend is available.'}</p>
@@ -1587,7 +1570,7 @@ function App() {
 
             <aside className="itinerary-card" aria-live="polite">
               <div className="itinerary-top">
-                <div className="itinerary-topline"><span>YOUR TRAVEL NOTES</span><span className="spark-dot" /></div>
+                <div className="itinerary-topline"><span>Your draft itinerary</span><span className="spark-dot" /></div>
                 {savedTrip ? (
                   <>
                     <h3>{savedTrip.destinationNames.map((name, index) => <span key={`${name}-${index}`}>{index > 0 && <i> → </i>}{name}</span>)}</h3>
@@ -1597,8 +1580,8 @@ function App() {
                   </>
                 ) : (
                   <>
-                    <h3>The best plans<br />leave <em>room for wonder.</em></h3>
-                    <p>Your first-draft itinerary will find a home here.</p>
+                    <h3>Your days will appear here.</h3>
+                    <p>Add at least one place, choose your dates and pace, then select Sketch my itinerary.</p>
                   </>
                 )}
               </div>
@@ -1618,30 +1601,17 @@ function App() {
               ) : (
                 <div className="itinerary-empty">
                   <div className="route-art" aria-hidden="true"><span className="route-orbit orbit-one" /><span className="route-orbit orbit-two" /><span className="route-dot dot-one"><MapPin size={14} /></span><span className="route-dot dot-two"><MapPin size={14} /></span><span className="route-dot dot-three"><MapPin size={14} /></span><span className="route-plane">✳</span></div>
-                  <div className="empty-card-note"><span>01 — 04</span><strong>Slow mornings, open afternoons.</strong><p>We’ll gather a few thoughtful ideas around the places you choose.</p></div>
+                  <div className="empty-card-note"><span>Waiting for places</span><strong>Slow mornings, open afternoons.</strong><p>Each day gets a morning and an afternoon idea based on the places you pick.</p></div>
                 </div>
               )}
-              <div className="card-footer"><span><MapPin size={13} /> Anywhere, at your pace</span><span>HIMVOYA / FIELD NOTES</span></div>
+              <div className="card-footer"><span><MapPin size={13} /> Drafts are a starting point. Check transport and access before you go.</span><span>Saved as you go</span></div>
             </aside>
           </div>
         </section>}
 
-        {route.page === 'home' && <section className="home-quick-links">
-          <div className="quick-link-intro"><span className="eyebrow"><span className="eyebrow-mark" />Where to next?</span><h2>A journey with<br /><em>your name on it.</em></h2></div>
-          <a href="#/places" className="quick-link-card india-card"><span>01 · START IN INDIA</span><strong>Find your route</strong><small>Drive · train · trek · coast</small><ArrowUpRight size={17} /></a>
-          <a href="#/world" className="quick-link-card world-card"><span>02 · GO FURTHER</span><strong>See the world</strong><small>Search cities around the globe</small><ArrowUpRight size={17} /></a>
-          <a href="#/planner" className="quick-link-card planner-card"><span>03 · MAKE IT YOURS</span><strong>Plan the details</strong><small>Dates · pace · places · notes</small><ArrowUpRight size={17} /></a>
-        </section>}
-
-        {route.page === 'home' && <section className="closing-note">
-          <div className="closing-asterisk">✳</div>
-          <p>Take the scenic route.<br /><em>It’s usually the point.</em></p>
-          <a href="#/planner">Start planning <ArrowRight size={15} /></a>
-        </section>}
-
         {route.page === 'place' && placeDetail && <DestinationGuide destination={placeDetail} isPicked={pickedIds.includes(placeDetail.id)} onClose={closePlaceGuide} onToggle={() => toggleDestination(placeDetail.id)} page />}
         {route.page === 'place' && !placeDetail && <section className="page-not-found"><Compass size={28} /><h2>That place is not on your map yet.</h2><a href="#/places">Explore India <ArrowRight size={14} /></a><a href="#/world">Search the world <ArrowRight size={14} /></a></section>}
-        {route.page === 'not-found' && <section className="page-not-found"><Compass size={28} /><span className="section-kicker">404 · OFF THE MAP</span><h2>This page took a different turn.</h2><p>That address doesn’t lead to a Himvoya page. Choose a new direction.</p><a href="#/">Back to home <ArrowRight size={14} /></a><a href="#/places">Explore India <ArrowRight size={14} /></a><a href="#/world">See foreign places <ArrowRight size={14} /></a></section>}
+        {route.page === 'not-found' && <section className="page-not-found"><Compass size={28} /><span className="section-kicker">Page not found</span><h2>This page took a different turn.</h2><p>That address doesn’t lead to a Himvoya page. Choose a new direction.</p><a href="#/">Back to home <ArrowRight size={14} /></a><a href="#/places">Explore India <ArrowRight size={14} /></a><a href="#/world">See foreign places <ArrowRight size={14} /></a></section>}
         {route.page === 'onboarding' && <OnboardingPage email={authUser?.email ?? null} onNavigate={navigate} />}
         {route.page === 'privacy' && <PrivacyPage />}
         {route.page === 'terms' && <TermsPage />}
@@ -1649,7 +1619,12 @@ function App() {
         {['login', 'register', 'account', 'signed-out', 'account-deleted'].includes(route.page) && <AuthPage mode={route.page === 'account-deleted' ? 'signed-out' : route.page === 'account' && !authUser ? 'login' : route.page as AuthMode} email={authUser?.email ?? null} error={authError} notice={authNotice} captchaSiteKey={captchaConfig.siteKey} captchaRequired={captchaConfig.required} captchaLoading={captchaConfig.loading} accountDeleted={route.page === 'account-deleted'} busy={authBusy} onAuthenticate={(mode, email, password, captchaToken) => { void authenticate(mode, email, password, captchaToken) }} onLogout={() => { void logout() }} onDeleteAccount={(password) => { void deleteAccount(password) }} />}
       </main>
 
-      {!['login', 'register', 'account', 'signed-out', 'account-deleted'].includes(route.page) && <footer className="site-footer"><a href="#/" className="footer-brand">Himvoya /</a><span>India, your way. The world, when you’re ready.</span><a href="#/privacy" className="footer-privacy">Privacy & database</a><a href="#/terms" className="footer-privacy">Terms</a><a href="https://github.com/digvijay165/himvoya-travel-planner" className="footer-privacy" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a><a href="#/planner">Make a plan <ArrowUpRight size={14} /></a></footer>}
+      {!['login', 'register', 'account', 'signed-out', 'account-deleted'].includes(route.page) && <footer className="site-footer">
+        <div className="footer-brand-block"><a href="#/" className="footer-brand">Himvoya</a><p>India, your way. The world, when you’re ready.</p></div>
+        <nav aria-label="Explore"><h2>Explore</h2><a href="#/places">India guides</a><a href="#/places?mood=Trek%20%26%20trails">Treks</a><a href="#/world">Around the world</a><a href="#/planner">Trip planner</a></nav>
+        <nav aria-label="Himvoya"><h2>Himvoya</h2><a href="#/about">About</a><a href="#/privacy">Privacy and data</a><a href="#/terms">Terms</a><a href="https://github.com/digvijay165/himvoya-travel-planner" target="_blank" rel="noreferrer">Source on GitHub <ArrowUpRight size={13} /></a></nav>
+        <p className="footer-credits">Photos from Wikimedia Commons contributors. Forecasts by Open-Meteo.</p>
+      </footer>}
     </div>
   )
 }

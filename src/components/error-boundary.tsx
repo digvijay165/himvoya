@@ -29,7 +29,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.failed) {
-      return <main className="app-error-page"><div className="app-error-card"><CircleAlert size={25} /><span>HIMVOYA / SOMETHING WENT WRONG</span><h1>This part of the journey paused.</h1><p>The app hit an unexpected error. Your saved itinerary should still be available when you reload.</p><div><button type="button" onClick={() => window.location.reload()}><RotateCcw size={15} /> Reload the page</button><a href="#/">Back to Himvoya <ArrowRight size={15} /></a></div></div></main>
+      return <main className="app-error-page"><div className="app-error-card"><CircleAlert size={25} /><span>Something went wrong</span><h1>This part of the journey paused.</h1><p>The app hit an unexpected error. Your saved itinerary should still be available when you reload.</p><div><button type="button" onClick={() => window.location.reload()}><RotateCcw size={15} /> Reload the page</button><a href="#/">Back to Himvoya <ArrowRight size={15} /></a></div></div></main>
     }
     return this.props.children
   }

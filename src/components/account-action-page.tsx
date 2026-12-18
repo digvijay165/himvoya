@@ -49,8 +49,8 @@ export default function AccountActionPage({ mode, token, initialEmail = '', capt
         <div className="auth-image" role="img" aria-label="A quiet road winds through the mountains of India">
           <div className="auth-image-shade" />
           <a className="auth-image-brand" href="#/"><Compass size={18} /> Himvoya /</a>
-          <div className="auth-image-copy"><span>YOUR PLANS, KEPT CLOSE</span><h1>Good journeys<br />start with a<br /><em>little trust.</em></h1><p>Keep your account safe and your next trip within reach.</p></div>
-          <span className="auth-image-caption">HIMVOYA / ACCOUNT SECURITY</span>
+          <div className="auth-image-copy"><span>Your plans, kept close</span><h1>Good journeys<br />start with a<br /><em>little trust.</em></h1><p>Keep your account safe and your next trip within reach.</p></div>
+          <span className="auth-image-caption">Account security</span>
         </div>
         <div className="auth-content">
           <div className={`auth-icon ${notice ? 'success' : ''}`}>{notice ? <CheckCircle2 size={21} /> : isVerify ? <Mail size={21} /> : <KeyRound size={21} />}</div>
